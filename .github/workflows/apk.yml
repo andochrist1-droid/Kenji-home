@@ -1,6 +1,10 @@
 name: APK
 
-on: [workflow_dispatch, push]
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
 
 jobs:
   build:
@@ -16,19 +20,28 @@ jobs:
           node-version: '22'
 
       - name: Installer les dépendances npm
-        run: npm install
+        run: npm install --legacy-peer-deps
 
       - name: Construire l'application web
-        run: npm run build
-
-      - name: Synchroniser Capacitor Android
-        run: npx cap sync android
+        run: |
+          npm run build
+          test -d dist
 
       - name: Installer Java 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
+
+      - name: Installer Android SDK (API 35)
+        uses: android-actions/setup-android@v3
+
+      - name: Initialiser et synchroniser Capacitor Android
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
 
       - name: Configurer Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -37,10 +50,11 @@ jobs:
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Publier l'APK téléchargeable
         uses: actions/upload-artifact@v4
         with:
           name: kenji-apk
           path: android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
