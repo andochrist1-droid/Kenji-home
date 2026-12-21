@@ -1,0 +1,6 @@
+{
+  "name": "Kenji Home",
+  "description": "Studio interactif et générateur Android Kotlin complet pour le launcher d'applications Kenji Home.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
