@@ -129,60 +129,6 @@ exit /b 1
 `,
     },
     {
-      path: 'gradle/wrapper/gradle-wrapper.properties',
-      group: 'Projet Gradle',
-      language: 'gradle',
-      content: `distributionBase=GRADLE_USER_HOME
-distributionPath=wrapper/dists
-distributionUrl=https\\://services.gradle.org/distributions/gradle-8.10.2-bin.zip
-networkTimeout=10000
-validateDistributionUrl=true
-zipStoreBase=GRADLE_USER_HOME
-zipStorePath=wrapper/dists
-`,
-    },
-    {
-      path: 'gradlew',
-      group: 'Projet Gradle',
-      language: 'gradle',
-      content: `#!/bin/sh
-set -e
-
-APP_HOME="$(cd "$(dirname "$0")" && pwd)"
-WRAPPER_JAR="$APP_HOME/gradle/wrapper/gradle-wrapper.jar"
-
-if [ -f "$WRAPPER_JAR" ]; then
-  exec java -jar "$WRAPPER_JAR" "$@"
-elif command -v gradle >/dev/null 2>&1; then
-  exec gradle "$@"
-else
-  echo "Erreur : gradle-wrapper.jar est absent et Gradle n'est pas installé." >&2
-  echo "Ouvrez le projet dans Android Studio ou utilisez GitHub Actions (.github/workflows/apk.yml)." >&2
-  exit 1
-fi
-`,
-    },
-    {
-      path: 'gradlew.bat',
-      group: 'Projet Gradle',
-      language: 'gradle',
-      content: `@echo off
-setlocal
-set APP_HOME=%~dp0
-if exist "%APP_HOME%gradle\\wrapper\\gradle-wrapper.jar" (
-  java -jar "%APP_HOME%gradle\\wrapper\\gradle-wrapper.jar" %*
-  exit /b %ERRORLEVEL%
-)
-where gradle >nul 2>nul
-if %ERRORLEVEL%==0 (
-  gradle %*
-  exit /b %ERRORLEVEL%
-)
-echo Erreur : gradle-wrapper.jar est absent et Gradle n'est pas installe. 1>&2
-exit /b 1
-`,
-    },
-    {
       path: 'app/proguard-rules.pro',
       group: 'Projet Gradle',
       language: 'gradle',

@@ -1,0 +1,8 @@
+{
+  "appId": "com.kenji.home",
+  "appName": "Kenji Home",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}
